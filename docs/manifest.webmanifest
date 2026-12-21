@@ -1,0 +1,29 @@
+{
+	"id": "/password-generator/",
+	"name": "Password Generator",
+	"short_name": "Password",
+	"description": "A password generator that runs entirely on your device.",
+	"start_url": "/password-generator/",
+	"scope": "/password-generator/",
+	"display": "standalone",
+	"background_color": "#ffffff",
+	"theme_color": "#562bd9",
+	"icons": [
+		{
+			"src": "icon.png",
+			"sizes": "192x192",
+			"type": "image/png"
+		},
+		{
+			"src": "icon-512.png",
+			"sizes": "512x512",
+			"type": "image/png"
+		},
+		{
+			"src": "icon-maskable.png",
+			"sizes": "512x512",
+			"type": "image/png",
+			"purpose": "maskable"
+		}
+	]
+}
