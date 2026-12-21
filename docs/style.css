@@ -3,7 +3,7 @@
 :where(html) { --bg: #ffffff; --text: rgba(0, 0, 0, 0.8); --brand: #562bd9; --brand-ink: #ffffff; --brand-soft: #562bd9; --pill-bg: color-mix(in srgb, var(--brand-soft) 20%, var(--bg)); --text-muted: color-mix(in srgb, var(--brand) 40%, #595959); color-scheme: light dark; }
 :where(body) { margin: 0; background: var(--bg); color: var(--text); font: 0.9rem/1.6rem -apple-system, BlinkMacSystemFont, avenir next, avenir, segoe ui, helvetica neue, helvetica, Cantarell, Ubuntu, roboto, noto, arial, sans-serif; }
 :where(a) { color: inherit; }
-::placeholder { color: var(--text-muted); opacity: 0.75; font-style: italic; }  /* example text, in italics */
+::placeholder { color: var(--text-muted); opacity: 0.75; }
 @media (prefers-color-scheme: dark) {
 	:where(html) { --bg: #1c1c1e; --text: rgba(255, 255, 255, 0.88); --brand: #9a7bff; --brand-ink: #1c1c1e; --text-muted: color-mix(in srgb, var(--brand) 40%, #a6a6a6); --brand-soft: #9a7bff; }
 }
