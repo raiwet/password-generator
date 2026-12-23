@@ -1,4 +1,6 @@
 /* The tool's own colours. look.js swaps in the site's when you come from raiwet.ca. */
+@layer tool {  /* after the shared layers, before states (see tool.css) */
+
 :where(html) { --brand: #562bd9; }
 @media (prefers-color-scheme: dark) { :where(html) { --brand: #9a7bff; } }
 
@@ -65,4 +67,6 @@
 	.password-options { grid-area: options; flex-direction: column; }  /* Words above Separator */
 	.word-list-credit { grid-area: credit; }
 	.foot { grid-area: guide; }
+}
+
 }
