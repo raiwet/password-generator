@@ -1,7 +1,7 @@
 {
 	"name": "password-generator",
 	"private": true,
-	"description": "Tests for the Password Generator (the tool itself is plain files in docs/, served by GitHub Pages)",
+	"description": "Tests for the Password Generator (the tool itself is plain files in ../docs/, served by GitHub Pages)",
 	"scripts": {
 		"test": "playwright test"
 	},

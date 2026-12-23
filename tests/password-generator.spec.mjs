@@ -1,5 +1,5 @@
 // The Password Generator's tests
-import { test, expect, toolTests } from '../.site/tests/kit/common.mjs';
+import { test, expect, toolTests } from './.site/tests/kit/common.mjs';
 
 toolTests({ name: 'Password Generator' });
 
