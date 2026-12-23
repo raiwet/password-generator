@@ -92,7 +92,7 @@
 			if (i) $('password').append(separator(), document.createElement('wbr'));
 			$('password').append(part);
 		});
-		$('info').textContent = password.length + ' characters, about ' + strength(Number(options.words)) + ' bits of randomness.';
+		$('password-info').textContent = password.length + ' characters, about ' + strength(Number(options.words)) + ' bits of randomness.';
 		$('status').textContent = '';
 		$('address-plain').textContent = address('plain');
 		$('address-copy').textContent = address('copy');
@@ -113,7 +113,7 @@
 	}
 
 	$('copy').addEventListener('click', copyPassword);
-	$('again').addEventListener('click', refresh);
+	$('new-password').addEventListener('click', refresh);
 	document.querySelectorAll('[data-copy]').forEach(button => button.addEventListener('click', async () => {
 		const ok = await copy(address(button.dataset.copy), '');
 		button.textContent = ok ? 'Address copied' : 'Couldn\u2019t copy';
@@ -123,19 +123,19 @@
 	const form = $('options').elements;
 	form.words.value = options.words;
 	form.sep.value = options.sep;
-	$('own').value = options.own;
+	$('own-separator').value = options.own;
 
 	function changed() {
 		options.words = form.words.value;
 		options.sep = form.sep.value;
-		options.own = tidy($('own').value);
+		options.own = tidy($('own-separator').value);
 		try { localStorage.setItem('password-options', JSON.stringify(options)); } catch (e) {}
 		refresh();
 	}
 	$('options').addEventListener('change', e => { if (e.target.type === 'radio') changed(); });
 	$('options').addEventListener('submit', e => e.preventDefault());  // Return key in the text box
-	$('own').addEventListener('input', changed);
-	$('own').addEventListener('focus', () => {
+	$('own-separator').addEventListener('input', changed);
+	$('own-separator').addEventListener('focus', () => {
 		if (form.sep.value === 'own') return;
 		form.sep.value = 'own';
 		changed();

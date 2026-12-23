@@ -69,11 +69,11 @@
 				<h1>Password Generator</h1>
 
 				<div class="password-result" id="result"><div id="password"></div></div>
-				<p class="password-info"><span id="info"></span> <b id="status" role="status"></b></p>
+				<p class="password-info"><span id="password-info"></span> <b id="status" role="status"></b></p>
 
 				<div class="password-actions">
 					<button type="button" class="main" id="copy">Copy</button>
-					<button type="button" id="again">New password</button>
+					<button type="button" id="new-password">New password</button>
 				</div>
 
 				<form class="password-options" id="options">
@@ -92,7 +92,7 @@
 							<label><input type="radio" name="sep" value="pound" aria-label="Pound sign"><span>#</span></label>
 							<div class="own-separator">
 								<input type="radio" name="sep" value="own" aria-label="Your own">
-								<input type="text" id="own" maxlength="3" aria-label="Your own separator" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
+								<input type="text" id="own-separator" maxlength="3" aria-label="Your own separator" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
 							</div>
 						</div>
 					</fieldset>
