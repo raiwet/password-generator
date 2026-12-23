@@ -1,24 +1,8 @@
-/* The tool's own look. look.js swaps in the site's when you come from raiwet.ca.
-   (:where() lets the site's styles win without any extra effort.) */
-:where(html) { --bg: #ffffff; --text: rgba(0, 0, 0, 0.8); --brand: #562bd9; --brand-ink: #ffffff; --brand-soft: #562bd9; --pill-bg: color-mix(in srgb, var(--brand-soft) 20%, var(--bg)); --text-muted: color-mix(in srgb, var(--brand) 40%, #595959); color-scheme: light dark; }
-:where(body) { margin: 0; background: var(--bg); color: var(--text); font: 0.9rem/1.6rem -apple-system, BlinkMacSystemFont, avenir next, avenir, segoe ui, helvetica neue, helvetica, Cantarell, Ubuntu, roboto, noto, arial, sans-serif; }
-:where(a) { color: inherit; }
-::placeholder { color: var(--text-muted); opacity: 0.75; }
-@media (prefers-color-scheme: dark) {
-	:where(html) { --bg: #1c1c1e; --text: rgba(255, 255, 255, 0.88); --brand: #9a7bff; --brand-ink: #1c1c1e; --text-muted: color-mix(in srgb, var(--brand) 40%, #a6a6a6); --brand-soft: #9a7bff; }
-}
+/* The tool's own colours. look.js swaps in the site's when you come from raiwet.ca. */
+:where(html) { --brand: #562bd9; }
+@media (prefers-color-scheme: dark) { :where(html) { --brand: #9a7bff; } }
 
-.password-generator { max-width: 40rem; margin: 0 auto; padding: 0 25px 3rem; }
-/* The tool's own look has its logo where the site has its nav. The space for
-   it adds up to the nav's (70px and a 3rem gap), so everything below sits in
-   exactly the same place in both looks. */
-.nav:empty + .password-generator { padding-top: calc(70px + 3rem - 64px - 1rem); }
-html body { padding-bottom: 0; }  /* the site leaves room for its footer, which tools don't have */
-.password-generator h1 { margin: 0 0 1.5rem; font-size: clamp(1.4rem, 7.6vw, 2.6rem); line-height: 1.1; }  /* one line, even on phones */
-.password-generator .logo { display: none; width: 64px; height: 64px; margin: 0 0 1rem; }
-.nav:empty + .password-generator .logo { display: block; }
-
-#password { white-space: pre-wrap; }
+/* The password */
 .password-result {
 	display: flex;
 	align-items: center;
@@ -31,79 +15,54 @@ html body { padding-bottom: 0; }  /* the site leaves room for its footer, which 
 	user-select: all;
 	-webkit-user-select: all;
 }
+#password { white-space: pre-wrap; }
 .password-info { margin: 0.7rem 0 1.3rem; color: var(--text-muted); }
-
-.password-generator button, .password-choices span {
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	box-sizing: border-box;
-	min-height: 44px;
-	padding: 0 1.2rem;
-	border: 2px solid var(--brand);
-	border-radius: 22px;
-	background: none;
-	color: inherit;
-	font: inherit;
-	font-size: 1rem;
-	cursor: pointer;
-	touch-action: manipulation;
-}
 .password-actions { display: flex; gap: 0.8rem; margin-bottom: 2rem; }
-.password-actions button { flex: none; font-weight: 600; }
-.password-generator button.main, .password-choices input:checked + span { background: var(--brand); color: var(--brand-ink); }
-.password-generator button:focus-visible, .password-choices input:focus-visible + span { outline: 3px solid var(--text); outline-offset: 2px; }
 
+/* Its options */
 .password-options { display: flex; flex-wrap: wrap; gap: 1.4rem 2.5rem; margin-bottom: 2.5rem; }
-.password-options fieldset { margin: 0; padding: 0; border: 0; }
-.password-options legend { margin-bottom: 0.4rem; padding: 0; font-weight: 600; }
-.password-choices { display: flex; gap: 0.5rem; }
-.password-choices label { position: relative; }
-.password-choices input { position: absolute; inset: 0; margin: 0; opacity: 0; }
-.password-choices span { min-width: 3.2rem; }
+.password-options .choices span { min-width: 3.2rem; }
 
 /* Your own separator: a text box that looks like the other choices */
 .own-separator { position: relative; }
 .own-separator input[type="radio"] { pointer-events: none; }
 .own-separator input[type="text"] {
 	position: static;
-	box-sizing: border-box;
 	width: 4.2rem;
-	height: 44px;
+	min-height: 44px;
 	padding: 0 0.5rem;
-	border: 2px dashed var(--brand);
+	border-style: dashed;
 	border-radius: 22px;
 	background: none;
-	color: inherit;
-	font: inherit;
-	font-size: 1rem;
 	text-align: center;
 	opacity: 1;
 }
-.own-separator input:checked + input { border-style: solid; background: var(--brand); color: var(--brand-ink); }
-.password-generator input[type="text"]:focus { outline: none; }  /* no ring around boxes you type in: the cursor shows where you are */
+.own-separator input:checked + input[type="text"] { border-style: solid; background: var(--brand); color: var(--brand-ink); }
 
-#guide dl { display: grid; grid-template-columns: max-content 1fr; gap: 0.3rem 1.2rem; margin: 0 0 1rem; font-size: 1rem; line-height: 1.6; }
+.tool .word-list-credit { margin-top: 2.5rem; color: var(--text-muted); font-size: 0.9rem; }
+
+/* The Guide's lists of options: what to type on the left, what it does on the right */
+#guide dl { display: grid; grid-template-columns: max-content 1fr; gap: 0.3rem 1.2rem; margin: 0 0 1rem; }
+#guide dt { font-weight: 400; }
 #guide dd { margin: 0; }
-#guide button { margin-bottom: 1.4rem; }
-.password-generator h2 { margin: 1.2rem 0 0.4rem; font-size: 1.15rem; }
-.password-generator p, .password-generator li { font-size: 1rem; line-height: 1.6; }
-#guide p { margin-top: 0.3rem; margin-bottom: 0.8rem; }
-.password-generator ol { margin: 0 0 1.2rem; padding-left: 1.4rem; }
-.password-generator li::marker { color: var(--brand); }
-.password-generator code { font-size: 0.9em; overflow-wrap: anywhere; }
-.password-generator a { text-decoration: underline; text-decoration-color: var(--brand); text-underline-offset: 0.2em; }
-.word-list-credit { margin-top: 2.5rem !important; color: var(--text-muted); font-size: 0.9rem !important; }
-/* Other buttons and unpicked choices: a light tint, no border; greyed out: a faint dashed outline */
-:where(html) { --btn-bg: var(--pill-bg); }
-@media (prefers-color-scheme: dark) { :where(html) { --btn-bg: color-mix(in srgb, var(--brand) 26%, var(--bg)); } }
-.password-generator button:not(.main), .password-choices input:not(:checked) + span { background: var(--btn-bg); border-color: transparent; }
-.password-generator button:disabled { background: none; border: 2px dashed color-mix(in srgb, var(--brand) 30%, var(--bg)); }
-@media (hover: hover) { .password-generator button:not(.main):not(:disabled):hover, .password-choices label:hover input:not(:checked) + span { background: color-mix(in srgb, var(--brand) 12%, var(--btn-bg)); } }
+
 /* On a computer: the password on the left, its options stacked beside it; narrower than the other tools, since there's less to it */
 @media (min-width: 960px) {
-	.password-generator { max-width: calc(720px + 50px); display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 3rem; align-items: start;
-		grid-template-areas: "logo logo" "title title" "result options" "info options" "actions options" "credit credit" "guide guide"; grid-template-rows: auto auto auto auto 1fr auto auto; }
-	.password-generator > .logo { grid-area: logo; } .password-generator > h1 { grid-area: title; } .password-generator > .password-result { grid-area: result; } .password-generator > .password-info { grid-area: info; }
-	.password-generator > .password-actions { grid-area: actions; } .password-generator > .password-options { grid-area: options; flex-direction: column; margin-top: 0; }  /* Words above Separator */ .password-generator > .foot { grid-area: guide; } .password-generator > .word-list-credit { grid-area: credit; }
+	main.tool {
+		max-width: calc(720px + 50px);
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) auto;
+		grid-template-rows: auto auto auto auto 1fr auto auto;
+		grid-template-areas: "logo logo" "title title" "result options" "info options" "actions options" "credit credit" "guide guide";
+		column-gap: 3rem;
+		align-items: start;
+	}
+	.tool > .logo { grid-area: logo; }
+	.tool > h1 { grid-area: title; }
+	.password-result { grid-area: result; }
+	.password-info { grid-area: info; }
+	.password-actions { grid-area: actions; }
+	.password-options { grid-area: options; flex-direction: column; }  /* Words above Separator */
+	.word-list-credit { grid-area: credit; }
+	.foot { grid-area: guide; }
 }

@@ -49,6 +49,7 @@
 		<link rel="manifest" href="manifest.webmanifest">  <!-- installable as an app -->
 		<meta name="theme-color" content="#562bd9">
 		<link rel="stylesheet" href="/assets/css/projects/2026-12c/scroll.css">
+		<link rel="stylesheet" href="/assets/css/projects/2026-12c/tool.css">
 		<link rel="stylesheet" href="/assets/css/projects/2026-12c/popup.css">
 		<script defer src="/assets/js/projects/2026-12c/popup.js"></script>  <!-- the Guide pop-up -->
 		<script src="/assets/js/projects/2026-12c/store.js"></script>  <!-- a second copy of what's saved on this device -->
@@ -64,7 +65,7 @@
 		<template id="page">
 			<nav class="nav" id="site-nav" data-logo></nav>
 
-			<main class="password-generator">
+			<main class="tool">
 				<img class="logo" src="icon.svg" alt="">
 				<h1>Password Generator</h1>
 
@@ -79,7 +80,7 @@
 				<form class="password-options" id="options">
 					<fieldset>
 						<legend>Words</legend>
-						<div class="password-choices">
+						<div class="choices">
 							<label><input type="radio" name="words" value="3"><span>3</span></label>
 							<label><input type="radio" name="words" value="4"><span>4</span></label>
 							<label><input type="radio" name="words" value="5"><span>5</span></label>
@@ -87,7 +88,7 @@
 					</fieldset>
 					<fieldset>
 						<legend>Separator</legend>
-						<div class="password-choices">
+						<div class="choices">
 							<label><input type="radio" name="sep" value="hyphen" aria-label="Hyphen"><span>-</span></label>
 							<label><input type="radio" name="sep" value="pound" aria-label="Pound sign"><span>#</span></label>
 							<div class="own-separator">
