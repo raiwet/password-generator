@@ -79,7 +79,7 @@
 
 	// The address for a shortcut, with the current options. mode: plain or copy
 	function address(mode) {
-		const base = location.protocol === 'https:' ? location.origin + location.pathname : 'https://raiwet.ca/projects/tools/password-generator/';
+		const base = location.protocol === 'https:' ? location.origin + location.pathname : 'https://raiwet.ca/password-generator/';
 		return base + '?' + mode + '&words=' + options.words + '&sep=' + (options.sep === 'own' ? encodeURIComponent(options.own) : options.sep);
 	}
 

@@ -8,16 +8,16 @@
 	the Content-Security-Policy below stops the page from making data requests.
 
 	Self-contained: save as docs/password-generator/index.html in the tools repo.
-	(Its icon in ../../assets/png and /assets/js/projects/2026-12c/look.js are used when they're there.)
+	(/assets/js/projects/2026-12c/look.js is used when it's there.)
 
 	Addresses
-	  /projects/tools/password-generator/          the page
-	  /projects/tools/password-generator/?plain    only the password, nothing else (for Apple Shortcuts)
-	  /projects/tools/password-generator/?copy     copies on opening, or with one tap where the browser
-	                                      requires it (good for a home-screen icon)
+	  /password-generator/          the page
+	  /password-generator/?plain    only the password, nothing else (for Apple Shortcuts)
+	  /password-generator/?copy     copies on opening, or with one tap where the browser
+	                                requires it (good for a home-screen icon)
 	Add these to any of them:
 	  words=3 (3 to 5, normally 4)      sep=pound (normally hyphen)
-	  e.g. /projects/tools/password-generator/?plain&words=3&sep=pound
+	  e.g. /password-generator/?plain&words=3&sep=pound
 	sep can also be your own, up to 3 characters, or nothing:  sep=.  or  sep=
 
 	Words: EFF large wordlist, https://www.eff.org/dice (CC BY 3.0 US), minus
@@ -110,7 +110,7 @@
 					<div class="dialog-body">
 						<section class="part">
 							<h3>Options in the address</h3>
-							<p>Add these to the end of the address to choose the options. Start with <code>?</code> and put <code>&amp;</code> between them, like <code>/projects/tools/password-generator/?words=3&amp;sep=_</code></p>
+							<p>Add these to the end of the address to choose the options. Start with <code>?</code> and put <code>&amp;</code> between them, like <code>/password-generator/?words=3&amp;sep=_</code></p>
 							<dl>
 								<dt><code>words=3</code></dt><dd>3, 4 or 5 words</dd>
 								<dt><code>sep=hyphen</code></dt><dd>Hyphen (the usual)</dd>
