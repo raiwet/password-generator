@@ -8,18 +8,18 @@
 	:where(html) { --bg: #1c1c1e; --text: rgba(255, 255, 255, 0.88); --brand: #9a7bff; --brand-ink: #1c1c1e; --text-muted: color-mix(in srgb, var(--brand) 40%, #a6a6a6); --brand-soft: #9a7bff; }
 }
 
-.pw { max-width: 40rem; margin: 0 auto; padding: 0 25px 3rem; }
+.password-generator { max-width: 40rem; margin: 0 auto; padding: 0 25px 3rem; }
 /* The tool's own look has its logo where the site has its nav. The space for
    it adds up to the nav's (70px and a 3rem gap), so everything below sits in
    exactly the same place in both looks. */
-.nav:empty + .pw { padding-top: calc(70px + 3rem - 64px - 1rem); }
+.nav:empty + .password-generator { padding-top: calc(70px + 3rem - 64px - 1rem); }
 html body { padding-bottom: 0; }  /* the site leaves room for its footer, which tools don't have */
-.pw h1 { margin: 0 0 1.5rem; font-size: clamp(1.4rem, 7.6vw, 2.6rem); line-height: 1.1; }  /* one line, even on phones */
-.pw .logo { display: none; width: 64px; height: 64px; margin: 0 0 1rem; }
-.nav:empty + .pw .logo { display: block; }
+.password-generator h1 { margin: 0 0 1.5rem; font-size: clamp(1.4rem, 7.6vw, 2.6rem); line-height: 1.1; }  /* one line, even on phones */
+.password-generator .logo { display: none; width: 64px; height: 64px; margin: 0 0 1rem; }
+.nav:empty + .password-generator .logo { display: block; }
 
 #password { white-space: pre-wrap; }
-.pw-result {
+.password-result {
 	display: flex;
 	align-items: center;
 	min-height: 6.4rem;  /* room for two lines, so the buttons don't jump */
@@ -31,9 +31,9 @@ html body { padding-bottom: 0; }  /* the site leaves room for its footer, which 
 	user-select: all;
 	-webkit-user-select: all;
 }
-.pw-info { margin: 0.7rem 0 1.3rem; color: var(--text-muted); }
+.password-info { margin: 0.7rem 0 1.3rem; color: var(--text-muted); }
 
-.pw button, .pw-choice span {
+.password-generator button, .password-choices span {
 	display: flex;
 	align-items: center;
 	justify-content: center;
@@ -49,23 +49,23 @@ html body { padding-bottom: 0; }  /* the site leaves room for its footer, which 
 	cursor: pointer;
 	touch-action: manipulation;
 }
-.pw-actions { display: flex; gap: 0.8rem; margin-bottom: 2rem; }
-.pw-actions button { flex: none; font-weight: 600; }
-.pw button.pw-main, .pw-choice input:checked + span { background: var(--brand); color: var(--brand-ink); }
-.pw button:focus-visible, .pw-choice input:focus-visible + span { outline: 3px solid var(--text); outline-offset: 2px; }
+.password-actions { display: flex; gap: 0.8rem; margin-bottom: 2rem; }
+.password-actions button { flex: none; font-weight: 600; }
+.password-generator button.main, .password-choices input:checked + span { background: var(--brand); color: var(--brand-ink); }
+.password-generator button:focus-visible, .password-choices input:focus-visible + span { outline: 3px solid var(--text); outline-offset: 2px; }
 
-.pw-options { display: flex; flex-wrap: wrap; gap: 1.4rem 2.5rem; margin-bottom: 2.5rem; }
-.pw-options fieldset { margin: 0; padding: 0; border: 0; }
-.pw-options legend { margin-bottom: 0.4rem; padding: 0; font-weight: 600; }
-.pw-choice { display: flex; gap: 0.5rem; }
-.pw-choice label { position: relative; }
-.pw-choice input { position: absolute; inset: 0; margin: 0; opacity: 0; }
-.pw-choice span { min-width: 3.2rem; }
+.password-options { display: flex; flex-wrap: wrap; gap: 1.4rem 2.5rem; margin-bottom: 2.5rem; }
+.password-options fieldset { margin: 0; padding: 0; border: 0; }
+.password-options legend { margin-bottom: 0.4rem; padding: 0; font-weight: 600; }
+.password-choices { display: flex; gap: 0.5rem; }
+.password-choices label { position: relative; }
+.password-choices input { position: absolute; inset: 0; margin: 0; opacity: 0; }
+.password-choices span { min-width: 3.2rem; }
 
 /* Your own separator: a text box that looks like the other choices */
-.pw-own { position: relative; }
-.pw-own input[type="radio"] { pointer-events: none; }
-.pw-own input[type="text"] {
+.own-separator { position: relative; }
+.own-separator input[type="radio"] { pointer-events: none; }
+.own-separator input[type="text"] {
 	position: static;
 	box-sizing: border-box;
 	width: 4.2rem;
@@ -80,30 +80,30 @@ html body { padding-bottom: 0; }  /* the site leaves room for its footer, which 
 	text-align: center;
 	opacity: 1;
 }
-.pw-own input:checked + input { border-style: solid; background: var(--brand); color: var(--brand-ink); }
-.pw input[type="text"]:focus { outline: none; }  /* no ring around boxes you type in: the cursor shows where you are */
+.own-separator input:checked + input { border-style: solid; background: var(--brand); color: var(--brand-ink); }
+.password-generator input[type="text"]:focus { outline: none; }  /* no ring around boxes you type in: the cursor shows where you are */
 
 #guide dl { display: grid; grid-template-columns: max-content 1fr; gap: 0.3rem 1.2rem; margin: 0 0 1rem; font-size: 1rem; line-height: 1.6; }
 #guide dd { margin: 0; }
 #guide button { margin-bottom: 1.4rem; }
-.pw h2 { margin: 1.2rem 0 0.4rem; font-size: 1.15rem; }
-.pw p, .pw li { font-size: 1rem; line-height: 1.6; }
+.password-generator h2 { margin: 1.2rem 0 0.4rem; font-size: 1.15rem; }
+.password-generator p, .password-generator li { font-size: 1rem; line-height: 1.6; }
 #guide p { margin-top: 0.3rem; margin-bottom: 0.8rem; }
-.pw ol { margin: 0 0 1.2rem; padding-left: 1.4rem; }
-.pw li::marker { color: var(--brand); }
-.pw code { font-size: 0.9em; overflow-wrap: anywhere; }
-.pw a { text-decoration: underline; text-decoration-color: var(--brand); text-underline-offset: 0.2em; }
-.pw-credit { margin-top: 2.5rem !important; color: var(--text-muted); font-size: 0.9rem !important; }
+.password-generator ol { margin: 0 0 1.2rem; padding-left: 1.4rem; }
+.password-generator li::marker { color: var(--brand); }
+.password-generator code { font-size: 0.9em; overflow-wrap: anywhere; }
+.password-generator a { text-decoration: underline; text-decoration-color: var(--brand); text-underline-offset: 0.2em; }
+.word-list-credit { margin-top: 2.5rem !important; color: var(--text-muted); font-size: 0.9rem !important; }
 /* Other buttons and unpicked choices: a light tint, no border; greyed out: a faint dashed outline */
 :where(html) { --btn-bg: var(--pill-bg); }
 @media (prefers-color-scheme: dark) { :where(html) { --btn-bg: color-mix(in srgb, var(--brand) 26%, var(--bg)); } }
-.pw button:not(.pw-main), .pw-choice input:not(:checked) + span { background: var(--btn-bg); border-color: transparent; }
-.pw button:disabled { background: none; border: 2px dashed color-mix(in srgb, var(--brand) 30%, var(--bg)); }
-@media (hover: hover) { .pw button:not(.pw-main):not(:disabled):hover, .pw-choice label:hover input:not(:checked) + span { background: color-mix(in srgb, var(--brand) 12%, var(--btn-bg)); } }
+.password-generator button:not(.main), .password-choices input:not(:checked) + span { background: var(--btn-bg); border-color: transparent; }
+.password-generator button:disabled { background: none; border: 2px dashed color-mix(in srgb, var(--brand) 30%, var(--bg)); }
+@media (hover: hover) { .password-generator button:not(.main):not(:disabled):hover, .password-choices label:hover input:not(:checked) + span { background: color-mix(in srgb, var(--brand) 12%, var(--btn-bg)); } }
 /* On a computer: the password on the left, its options stacked beside it; narrower than the other tools, since there's less to it */
 @media (min-width: 960px) {
-	.pw { max-width: calc(720px + 50px); display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 3rem; align-items: start;
+	.password-generator { max-width: calc(720px + 50px); display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 3rem; align-items: start;
 		grid-template-areas: "logo logo" "title title" "result options" "info options" "actions options" "credit credit" "guide guide"; grid-template-rows: auto auto auto auto 1fr auto auto; }
-	.pw > .logo { grid-area: logo; } .pw > h1 { grid-area: title; } .pw > .pw-result { grid-area: result; } .pw > .pw-info { grid-area: info; }
-	.pw > .pw-actions { grid-area: actions; } .pw > .pw-options { grid-area: options; flex-direction: column; margin-top: 0; }  /* Words above Separator */ .pw > .foot { grid-area: guide; } .pw > .pw-credit { grid-area: credit; }
+	.password-generator > .logo { grid-area: logo; } .password-generator > h1 { grid-area: title; } .password-generator > .password-result { grid-area: result; } .password-generator > .password-info { grid-area: info; }
+	.password-generator > .password-actions { grid-area: actions; } .password-generator > .password-options { grid-area: options; flex-direction: column; margin-top: 0; }  /* Words above Separator */ .password-generator > .foot { grid-area: guide; } .password-generator > .word-list-credit { grid-area: credit; }
 }
