@@ -4,6 +4,13 @@ Memorable passwords from random words, with your choice of separators, digits an
 
 Live at **[raiwet.ca/password-generator](https://raiwet.ca/password-generator/)**, served by GitHub Pages from `docs/`.
 
+## Before relying on it
+
+- **The strength shown is only true for a password it made and nobody changed.** It assumes that an attacker knows exactly how this page works. Swapping in your own words makes it weaker.
+- **It doesn't keep or check passwords.** It can't tell if one has leaked, and a password copied to the clipboard stays there until something replaces it. Other apps may be able to read it.
+- **Don't reuse one.** A password manager is still the best place for them.
+- **The words are a fixed list of 7,772,** in `app.js`. A shorter list would make every password weaker, so don't trim it.
+
 ## Files
 
 | File | What it is |
